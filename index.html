@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ajax 登录练习</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <form class="login-form" id="loginForm">
+        <h2>用户登录</h2>
+        <div class="form-item">
+          <label>用户名</label>
+          <input type="text" name="username" placeholder="请输入用户名" />
+        </div>
+        <div class="form-item">
+          <label>密码</label>
+          <input type="password" name="password" placeholder="请输入密码" />
+        </div>
+        <div class="form-item remember">
+          <input type="checkbox" name="remember" id="remember" />
+          <label for="remember">记住我</label>
+        </div>
+        <button type="submit" class="btn" id="btn">登录</button>
+        <p class="msg" id="msg"></p>
+      </form>
+    </div>
+    <script type="module">
+      import { ajax, get, getJSON, POST } from './ajax/index.js';
+      const form = document.getElementById('loginForm');
+      const msg = document.getElementById('msg');
+      const url = 'http://192.168.2.132:3000/get';
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        //表单数据转formData
+        const formData = new FormData(form);
+        //把键值对数组（或其他可迭代对象）转换成对象
+        const data = Object.fromEntries(formData);
+        console.log('data=', data);
+
+        const xhr = ajax(url, {
+          method: 'GET',
+          params: data,
+          //data: data,
+          responseType: 'json',
+          contentType: 'application/json',
+          success(response) {
+            msg.innerText = response.msg;
+            console.log(response);
+          },
+          httpCodeError(err) {
+            console.log('httpCodeError' + err);
+          },
+          error(xhr) {
+            console.log('error', xhr);
+          },
+          abort(xhr) {
+            console.log('abort', xhr);
+          },
+          timeout(xhr) {
+            console.log('timeout', xhr);
+          },
+        });
+      });
+
+      // form.addEventListener('submit', function (e) {
+      //   e.preventDefault();
+      //   const formData = new FormData(form);
+      //   const params = new URLSearchParams(formData);
+      //   const xhr = new XMLHttpRequest();
+      //   xhr.open('GET', `${url}/get?${params}`, true);
+      //   xhr.onload = function () {
+      //     const data = JSON.parse(xhr.responseText);
+      //     console.log(data.msg);
+      //     msg.innerText = data.msg;
+      //   };
+      //   xhr.send();
+      // });
+      // form.addEventListener('submit', function (e) {
+      //   e.preventDefault();
+      //   //表单数据转formData
+      //   const formData = new FormData(form);
+      //   //把键值对数组（或其他可迭代对象）转换成对象
+      //   const data = Object.fromEntries(formData);
+      //   //实例化XMLHttpRequest
+      //   const xhr = new XMLHttpRequest();
+      //   xhr.open('POST', `${url}/post`, true);
+      //   xhr.responseType = 'json';
+      //   //请求成功完成时触发
+      //   xhr.onload = function () {
+      //     if ((xhr.status >= 200 && xhr.status < 300) || xhr.status === 304) {
+      //       console.log(xhr.response); //推荐使用
+      //       //console.log(xhr.responseText);//设置成json的时候不能用
+
+      //       //json转对象
+      //       // const data = JSON.parse(xhr.response);
+      //       console.log(xhr.response.msg);
+      //       msg.innerText = xhr.response.msg;
+      //     }
+      //   };
+      //   //网络层面
+      //   // xhr.onerror = function () {
+      //   //   console.log('网络错误');
+      //   // };
+      //   // xhr.timeout = 1;
+
+      //   xhr.ontimeout = function () {
+      //     console.log('请求超时');
+      //   };
+      //   console.log(data);
+
+      //   xhr.setRequestHeader('Content-Type', 'application/json');
+      //   //xhr.timeout = 1; //5秒后自动超时
+      //   xhr.send(JSON.stringify(data));
+      //   //xhr.send(formData);
+      // });
+    </script>
+  </body>
+</html>

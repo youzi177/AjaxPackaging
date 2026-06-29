@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form id="loginForm">
+      <input type="text" name="username" placeholder="用户名" />
+      <input type="password" name="password" placeholder="密码" />
+      <button type="submit">登录</button>
+    </form>
+    <script>
+      const form = document.getElementById('loginForm');
+      const url = 'https://www.imooc.com/api/http/search/suggest?words=js';
+      //const { username, password } = form;
+      form.addEventListener('submit', function (e) {
+        // 阻止浏览器默认提交
+        e.preventDefault();
+        const xhr = new XMLHttpRequest();
+        xhr.onload = function () {
+          if (
+            (xhr.readyState === 4 && xhr.status === 200) ||
+            xhr.status === 304
+          ) {
+            console.log(xhr.responseText);
+          }
+        };
+        xhr.open('POST', url, true);
+        //组装数据
+        //const data = `username=${username.value}&password=${password.value}`;
+        const data = new FormData(form);
+        // data.append('username', '张三');
+        // data.append('password', 123456);
+        for (const item of data) {
+          console.log(item);
+        }
+        //设置请求头
+        // xhr.setRequestHeader(
+        //   'Content-Type',
+        //   'application/x-www-form-urlencoded',
+        // );
+        xhr.send(data);
+      });
+    </script>
+  </body>
+</html>

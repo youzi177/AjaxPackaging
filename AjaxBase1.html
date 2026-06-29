@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script type="module">
+      import { set, get, remove, clear } from './storage.js';
+      const url = 'http://localhost:3000/post';
+      const xhr = new XMLHttpRequest();
+      xhr.addEventListener('readystatechange', () => {
+        if (xhr.readyState !== 4) return;
+        if (xhr.readyState === 4) {
+          if ((xhr.status >= 200 && xhr.status < 300) || xhr.status === 304) {
+            //console.log(xhr.responseText); //数据作为字符串形式
+            //console.log(typeof xhr.responseText); //string
+            const data = JSON.parse(xhr.responseText);
+            console.log(data.user);
+            set('user', data.user);
+            console.log(get('user'));
+          }
+        }
+      });
+      xhr.open('POST', url, true);
+      //常用1：表单提交就是这种
+      //xhr.send('username=alex&age=18');
+      //常用2：不能直接传对象，需要传字符串类型,json解决
+      xhr.send(
+        JSON.stringify({
+          username: 'alex',
+          age: 18,
+        }),
+      );
+
+      //编码问题
+      //xhr.send(`username=${encodeURIComponent('林')}&age=19`);
+    </script>
+  </body>
+</html>
